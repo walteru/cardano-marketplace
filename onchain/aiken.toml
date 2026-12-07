@@ -1,0 +1,23 @@
+name = "walteru/cardano-marketplace"
+version = "0.0.0"
+compiler = "v1.1.24"
+plutus = "v3"
+license = "MIT"
+description = "Contratos Aiken de cardano-marketplace"
+
+[repository]
+user = "walteru"
+project = "cardano-marketplace"
+platform = "github"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v4.0.0"
+source = "github"
+
+[[dependencies]]
+name = "aiken-lang/fuzz"
+version = "v3.0.0"
+source = "github"
+
+[config]

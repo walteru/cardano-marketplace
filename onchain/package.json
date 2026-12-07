@@ -1,0 +1,18 @@
+{
+  "name": "cardano-marketplace-onchain",
+  "version": "0.0.0",
+  "description": "Contratos Aiken de cardano-marketplace",
+  "private": true,
+  "scripts": {
+    "check": "aiken check",
+    "build": "aiken build",
+    "fmt": "aiken fmt"
+  },
+  "devDependencies": {
+    "@aiken-lang/aiken": "^1.1.24"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

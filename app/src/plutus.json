@@ -1,0 +1,225 @@
+{
+  "preamble": {
+    "title": "walteru/cardano-marketplace",
+    "description": "Contratos Aiken de cardano-marketplace",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+bacbeb3"
+    },
+    "license": "MIT"
+  },
+  "validators": [
+    {
+      "title": "marketplace.marketplace.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/marketplace~1Publicacion"
+        }
+      },
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/marketplace~1Accion"
+        }
+      },
+      "compiledCode": "5902f901010029800aba2aba1aba0aab9faab9eaab9dab9a488888896600264653001300800198041804800cdc3a400530080024888966002600460106ea800e2653001300d00198069807000cdc3a400091119912cc004c00c0062b3001300f37540150028b20208acc004c0200062b3001300f37540150028b20208b201a40342b30013001300c37540051332259800980198071baa0018cc004c048c03cdd5000c8c04cc05000646466446600400400244b3001001801c4c8c96600266e452201000018acc004cdc7a4410000189bad3015002802a026899802002180c801a026375c6026002602c00280a0c8c8cc0040040108966002003003899192cc004cdc8a45000018acc004cdc7a4410000189bab3016002802a028899802002180d001a028375c6028002602e00280a852f5bded8c0290002444b300132300c32330010013758602e60286ea8030896600200314800226644b30013375e6034602e6ea8c068c05cdd51803980b9baa002005899b8048008006200280a8c060004cc008008c064005016180a98091baa301530123754600460246ea800e2b300130063011375401b1332232330010013758603060326032602a6ea8034896600200314a1159800992cc004cdd7980d180b9baa001005899b8900430063756600e602e6ea80062941015180c800c528c4cc008008c068005014202e30153012375400a66e00dd6980118091baa00530013756600460246ea8c008c048dd5001c4c966002600e60246ea800626464660020026eb0c060c064c064c064c064c064c064c064c064c054dd5006912cc00400629422b30013371e6eb8c06400400e2946266004004603400280a10171bae30163013375400314a08088c054c048dd5180a98091baa005404114a080811640346020601a6ea8008c8cc004004dd6180898071baa0062259800800c530103d87a80008992cc004cdd7980998081baa001006899ba548000cc0480052f5c113300300330140024038602400280822c8058c030dd50040c024dd5001c590070c020004c00cdd5004452689b2b200201",
+      "hash": "d6d86b6061f4f0f0b0d987024b1c5aa54609980e2a8c8b0cc45d1bb4"
+    },
+    {
+      "title": "marketplace.marketplace.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "compiledCode": "5902f901010029800aba2aba1aba0aab9faab9eaab9dab9a488888896600264653001300800198041804800cdc3a400530080024888966002600460106ea800e2653001300d00198069807000cdc3a400091119912cc004c00c0062b3001300f37540150028b20208acc004c0200062b3001300f37540150028b20208b201a40342b30013001300c37540051332259800980198071baa0018cc004c048c03cdd5000c8c04cc05000646466446600400400244b3001001801c4c8c96600266e452201000018acc004cdc7a4410000189bad3015002802a026899802002180c801a026375c6026002602c00280a0c8c8cc0040040108966002003003899192cc004cdc8a45000018acc004cdc7a4410000189bab3016002802a028899802002180d001a028375c6028002602e00280a852f5bded8c0290002444b300132300c32330010013758602e60286ea8030896600200314800226644b30013375e6034602e6ea8c068c05cdd51803980b9baa002005899b8048008006200280a8c060004cc008008c064005016180a98091baa301530123754600460246ea800e2b300130063011375401b1332232330010013758603060326032602a6ea8034896600200314a1159800992cc004cdd7980d180b9baa001005899b8900430063756600e602e6ea80062941015180c800c528c4cc008008c068005014202e30153012375400a66e00dd6980118091baa00530013756600460246ea8c008c048dd5001c4c966002600e60246ea800626464660020026eb0c060c064c064c064c064c064c064c064c064c054dd5006912cc00400629422b30013371e6eb8c06400400e2946266004004603400280a10171bae30163013375400314a08088c054c048dd5180a98091baa005404114a080811640346020601a6ea8008c8cc004004dd6180898071baa0062259800800c530103d87a80008992cc004cdd7980998081baa001006899ba548000cc0480052f5c113300300330140024038602400280822c8058c030dd50040c024dd5001c590070c020004c00cdd5004452689b2b200201",
+      "hash": "d6d86b6061f4f0f0b0d987024b1c5aa54609980e2a8c8b0cc45d1bb4"
+    }
+  ],
+  "definitions": {
+    "Int": {
+      "dataType": "integer"
+    },
+    "Option<cardano/address/StakeCredential>": {
+      "title": "Option",
+      "anyOf": [
+        {
+          "title": "Some",
+          "description": "An optional value.",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/cardano~1address~1StakeCredential"
+            }
+          ]
+        },
+        {
+          "title": "None",
+          "description": "Nothing.",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "aiken/crypto/ScriptHash": {
+      "title": "ScriptHash",
+      "dataType": "bytes"
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "cardano/address/Address": {
+      "title": "Address",
+      "description": "A Cardano `Address` typically holding one or two credential references.\n\n Note that legacy bootstrap addresses (a.k.a. 'Byron addresses') are\n completely excluded from Plutus contexts. Thus, from an on-chain\n perspective only exists addresses of type 00, 01, ..., 07 as detailed\n in [CIP-0019 :: Shelley Addresses](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0019/#shelley-addresses).",
+      "anyOf": [
+        {
+          "title": "Address",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "payment_credential",
+              "$ref": "#/definitions/cardano~1address~1PaymentCredential"
+            },
+            {
+              "title": "stake_credential",
+              "$ref": "#/definitions/Option<cardano~1address~1StakeCredential>"
+            }
+          ]
+        }
+      ]
+    },
+    "cardano/address/Credential": {
+      "title": "Credential",
+      "description": "A general structure for representing an on-chain `Credential`.\n\n Credentials are always one of two kinds: a direct public/private key\n pair, or a script (native or Plutus).",
+      "anyOf": [
+        {
+          "title": "VerificationKey",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            }
+          ]
+        },
+        {
+          "title": "Script",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": [
+            {
+              "$ref": "#/definitions/aiken~1crypto~1ScriptHash"
+            }
+          ]
+        }
+      ]
+    },
+    "cardano/address/PaymentCredential": {
+      "title": "PaymentCredential",
+      "description": "A general structure for representing an on-chain `Credential`.\n\n Credentials are always one of two kinds: a direct public/private key\n pair, or a script (native or Plutus).",
+      "anyOf": [
+        {
+          "title": "VerificationKey",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            }
+          ]
+        },
+        {
+          "title": "Script",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": [
+            {
+              "$ref": "#/definitions/aiken~1crypto~1ScriptHash"
+            }
+          ]
+        }
+      ]
+    },
+    "cardano/address/StakeCredential": {
+      "title": "StakeCredential",
+      "description": "Represent a type of object that can be represented either inline (by hash)\n or via a reference (i.e. a pointer to an on-chain location).\n\n This is mainly use for capturing pointers to a stake credential\n registration certificate in the case of so-called pointer addresses.",
+      "anyOf": [
+        {
+          "title": "Inline",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/cardano~1address~1Credential"
+            }
+          ]
+        },
+        {
+          "title": "Pointer",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": [
+            {
+              "title": "slot_number",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "transaction_index",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "certificate_index",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    },
+    "cardano/assets/Lovelace": {
+      "title": "Lovelace",
+      "dataType": "integer"
+    },
+    "marketplace/Accion": {
+      "title": "Accion",
+      "anyOf": [
+        {
+          "title": "Comprar",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Cancelar",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "marketplace/Publicacion": {
+      "title": "Publicacion",
+      "anyOf": [
+        {
+          "title": "Publicacion",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "vendedor",
+              "$ref": "#/definitions/cardano~1address~1Address"
+            },
+            {
+              "title": "precio",
+              "$ref": "#/definitions/cardano~1assets~1Lovelace"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
